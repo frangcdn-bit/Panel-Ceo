@@ -158,7 +158,8 @@ export default function PanelVentas({ store }) {
       facturado: Number(form.facturado) || 0,
       recolectado: Number(form.recolectado) || 0,
       // Si es renovación, closer no aplica; si no, coachRenovacion no aplica
-      closer: form.tipoVenta !== 'renovacion' ? form.closer : null,
+      setter: form.tipoVenta === 'nuevo' ? form.setter : null,
+      closer: form.tipoVenta === 'nuevo' ? form.closer : null,
       coachRenovacion: form.tipoVenta === 'renovacion' ? form.coachRenovacion : null,
     }
     if (editingId) {
@@ -388,20 +389,23 @@ export default function PanelVentas({ store }) {
             </Select>
           </Field>
 
-          <Field label="Setter (quién agendó)">
-            <Select value={form.setter} onChange={e => setForm({ ...form, setter: e.target.value })}>
-              {SETTERS.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
-            </Select>
-          </Field>
+          {form.tipoVenta === 'nuevo' && (
+            <Field label="Setter (quién agendó)">
+              <Select value={form.setter} onChange={e => setForm({ ...form, setter: e.target.value })}>
+                {SETTERS.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+              </Select>
+            </Field>
+          )}
 
-          {/* Closer o Coach según tipo de venta */}
-          {esRenovacion ? (
+          {/* Closer (solo nuevo) o Coach (solo renovación) — en suscripción no aplica ninguno */}
+          {esRenovacion && (
             <Field label="Coach (quién hizo la renovación)">
               <Select value={form.coachRenovacion} onChange={e => setForm({ ...form, coachRenovacion: e.target.value })}>
                 {COACHES_RENOVACION.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
               </Select>
             </Field>
-          ) : (
+          )}
+          {form.tipoVenta === 'nuevo' && (
             <Field label="Closer (quién vendió)">
               <Select value={form.closer} onChange={e => setForm({ ...form, closer: e.target.value })}>
                 {CLOSERS.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
