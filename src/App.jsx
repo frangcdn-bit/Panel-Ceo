@@ -8,6 +8,7 @@ import PanelComisiones from './PanelComisiones.jsx'
 import PanelGastos from './PanelGastos.jsx'
 import PanelEntrenadores from './PanelEntrenadores.jsx'
 import PanelDelivery from './PanelDelivery.jsx'
+import PanelEntrenadores2 from './PanelEntrenadores2.jsx'
 import { Button, Card } from './ui.jsx'
 import { CLOSERS, SETTERS, calcularTramoCOO } from './model.js'
 
@@ -16,6 +17,7 @@ const NAV_PRINCIPAL = [
   { id: 'inversion', label: 'Inversión en ads' },
   { id: 'entrenadores', label: 'Entrenadores (Trello)' },
   { id: 'delivery', label: 'Delivery' },
+  { id: 'entrenadores2', label: 'Entrenadores' },
 ]
 
 const NAV_SECUNDARIO = [
@@ -228,6 +230,7 @@ function Dashboard({ session, onSignOut }) {
             )}
             {seccion === 'principal' && tabPrincipal === 'entrenadores' && <PanelEntrenadores />}
             {seccion === 'principal' && tabPrincipal === 'delivery' && <PanelDelivery />}
+            {seccion === 'principal' && tabPrincipal === 'entrenadores2' && <PanelEntrenadores2 />}
             {seccion === 'secundario' && tabSecundario === 'comisiones' && (
               <PanelComisiones clientes={store.data.clientes} />
             )}
